@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وكالة أنباء سيدرا | S.N.A 2026</title>
+    <!-- استدعاء خطوط إخبارية رسمية -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #cc0000;
+            --dark-blue: #0a192f;
+            --light-gray: #f4f4f4;
+            --border-color: #e0e0e0;
+            --text-main: #333333;
+            --text-muted: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header & Top Bar --- */
+        .top-bar {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 5px 20px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-main {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            letter-spacing: -1px;
+        }
+
+        .logo-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: -10px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background-color: white;
+            border-bottom: 3px solid var(--primary-red);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Breaking News Ticker --- */
+        .ticker-wrap {
+            background-color: var(--primary-red);
+            color: white;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            height: 40px;
+        }
+
+        .ticker-title {
+            background-color: #990000;
+            padding: 0 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: 900;
+            z-index: 2;
+            white-space: nowrap;
+        }
+
+        .pulsing-dot {
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        .ticker-move {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: ticker 25s linear infinite;
+            font-weight: 600;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); } /* RTL direction */
+        }
+
+        /* --- Main Content Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 30px;
+        }
+
+        /* --- Hero Section (Main News) --- */
+        .hero-article {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-red);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .hero-article:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-img-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a1a, #4a0000);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.2);
+            font-size: 5rem;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-img-placeholder::after {
+            content: 'صورة حصرية - 2026';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+
+        .badge-urgent {
+            background: var(--primary-red);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        .hero-excerpt {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        /* --- Grid News --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .news-card {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: box-shadow 0.3s;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 150px;
+            background: #eee;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bg-1 { background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+        .bg-2 { background: linear-gradient(120deg, #f6d365 0%, #fda085 100%); }
+        .bg-3 { background: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%); }
+        .bg-4 { background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%); }
+
+        .card-category {
+            color: var(--primary-red);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 1.3;
+            color: var(--dark-blue);
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--primary-red);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+        }
+
+        .trending-list {
+            list-style: none;
+        }
+
+        .trending-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .trending-list li:last-child {
+            border-bottom: none;
+        }
+
+        .trending-number {
+            font-size: 2rem;
+            font-family: 'Amiri', serif;
+            color: var(--border-color);
+            font-weight: bold;
+            margin-left: 15px;
+            line-height: 1;
+        }
+
+        .trending-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .trending-text:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Custom Modal (Article Reader) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 5px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .close-btn:hover { color: var(--primary-red); }
+
+        .article-body {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 5px solid var(--primary-red);
+        }
+
+        .footer-logo {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .credit {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffd700; /* لون ذهبي ليبرز الاسم */
+            letter-spacing: 1px;
+            padding: 10px;
+            border: 1px dashed rgba(255,255,255,0.3);
+            display: inline-block;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .news-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2rem; }
+            .hero-img-placeholder { height: 250px; }
+            nav ul li { margin: 5px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي والتاريخ (معدل لعام 2026) -->
+    <div class="top-bar">
+        <span id="current-date"></span> <!-- يتم تعبئته بواسطة الجافاسكربت -->
+        <span>بث مباشر 🔴</span>
+    </div>
+
+    <!-- الترويسة والشعار -->
+    <header class="header-main">
+        <div class="logo">وكالة أنباء سيدرا</div>
+        <div class="logo-sub">المصدر الأول والأكثر موثوقية لأخبار الجمال (S.N.A) - نسخة 2026</div>
+    </header>
+
+    <!-- شريط الأخبار العاجلة -->
+    <div class="ticker-wrap">
+        <div class="ticker-title">
+            <span class="pulsing-dot"></span>
+            عاجل
+        </div>
+        <div class="ticker-move">
+            +++ مصادر مقربة تؤكد: لا حاجة للقمر الليلة في عام 2026، سيدرا تكفلت بمهمة إضاءة الكوكب للعام بأكمله +++ خبراء الأرصاد يحذرون من موجة دِفء شديدة تجتاح القلوب بمجرد مرورها +++ إعلان حالة الطوارئ في سوق الورد بعد نفاد جميع الزهور إثر محاولتها تقليد عطرها +++ مؤشر السعادة العالمي يسجل أعلى مستوياته في التاريخ فور ابتسامتها +++
+        </div>
+    </div>
+
+    <!-- القائمة الرئيسية -->
+    <nav>
+        <ul>
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#">أخبار القلب</a></li>
+            <li><a href="#">طقس المشاعر</a></li>
+            <li><a href="#">اقتصاد الحب</a></li>
+            <li><a href="#">مقالات الرأي</a></li>
+            <li><a href="#">تغطية خاصة</a></li>
+        </ul>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        
+        <!-- القسم الأيمن (الأخبار الرئيسية) -->
+        <div class="main-news">
+            
+            <!-- الخبر الرئيسي (المانشيت) -->
+            <article class="hero-article" onclick="openArticle('hero')">
+                <div class="hero-img-placeholder">
+                    <span>👑</span>
+                </div>
+                <span class="badge-urgent">خبر رئيسي - حصاد 2026</span>
+                <h1 class="hero-title">حدث تاريخي: سيدرا تبتسم، والعالم يعلن التوقف عن العمل إجلالاً لجمال اللحظة</h1>
+                <p class="hero-excerpt">أفادت وكالات الأنباء العالمية قبل قليل أن السيدة "سيدرا" قد ابتسمت، مما أدى إلى حالة من الذهول التام في صفوف المراقبين، وتوقف تام لحركة السير. وقد صرح الأمين العام للأمم المتحدة أن هذا الحدث... (اقرأ المزيد)</p>
+            </article>
+
+            <!-- شبكة الأخبار الفرعية -->
+            <div class="news-grid">
+                <article class="news-card" onclick="openArticle('astronomy')">
+                    <div class="card-img bg-1"></div>
+                    <div class="card-category">علوم وفلك</div>
+                    <h2 class="card-title">علماء الفلك بوكالة ناسا يؤكدون: عيناها هما المجرة الثامنة المفقودة لعام 2026</h2>
+                </article>
+
+                <article class="news-card" onclick="openArticle('economy')">
+                    <div class="card-img bg-2"></div>
+                    <div class="card-category">اقتصاد الحب</div>
+                    <h2 class="card-title">انهيار حاد في سوق الذهب العالمي بعد اكتشاف أن بريق ضحكتها أغلى وأثمن</h2>
+                </article>
+
+                <article class="news-card" onclick="openArticle('weather')">
+                    <div class="card-img bg-3"></div>
+                    <div class="card-category">حالة الطقس</div>
+                    <h2 class="card-title">عاصفة من الرقة تضرب العاصمة، وتحذيرات للمواطنين من سرقة القلوب</h2>
+                </article>
+
+                <article class="news-card" onclick="openArticle('art')">
+                    <div class="card-img bg-4"></div>
+                    <div class="card-category">ثقافة وفن</div>
+                    <h2 class="card-title">كبار الشعراء يعلنون اعتزالهم الكتابة لعدم قدرتهم على وصف تفاصيل وجهها</h2>
+                </article>
+            </div>
+        </div>
+
+        <!-- القسم الأيسر (الشريط الجانبي) -->
+        <aside class="sidebar">
+            <h3 class="section-title">الأكثر قراءة لعام 2026</h3>
+            <ul class="trending-list">
+                <li>
+                    <span class="trending-number">١</span>
+                    <span class="trending-text" onclick="openArticle('general')">تحليل سياسي: كيف استطاعت سيدرا احتلال قلوب الجميع دون إطلاق رصاصة واحدة؟</span>
+                </li>
+                <li>
+                    <span class="trending-number">٢</span>
+                    <span class="trending-text" onclick="openArticle('general')">خبير تجميل عالمي ينهار باكياً: "لا يمكن لأي مساحيق أن تنافس هذا الإبداع الرباني".</span>
+                </li>
+                <li>
+                    <span class="trending-number">٣</span>
+                    <span class="trending-text" onclick="openArticle('general')">تقرير مفصل: أسرار الجاذبية التي تتحدى قوانين الفيزياء لنيوتن.</span>
+                </li>
+                <li>
+                    <span class="trending-number">٤</span>
+                    <span class="trending-text" onclick="openArticle('general')">حوار حصري مع القلب: "أعلن استسلامي التام أمام عينيها".</span>
+                </li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- التذييل وحقوق النشر -->
+    <footer>
+        <div class="footer-logo">S.N.A</div>
+        <p>جميع حقوق الحب والغزل محفوظة لصالح سيدرا وحدها © 2026</p>
+        <p>يُمنع اقتباس أو سرقة هذا الجمال تحت طائلة الملاحقة القانونية للقلوب.</p>
+        
+        <!-- حقوق المبرمج كما طلبت -->
+        <div class="credit">من اعداد قيس جازي</div>
+    </footer>
+
+    <!-- نافذة قراءة الخبر (Modal) -->
+    <div class="modal-overlay" id="articleModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeArticle()">&times;</span>
+            <span class="badge-urgent" style="margin-top: 10px;">تفاصيل التقرير - أرشيف 2026</span>
+            <h1 class="hero-title" id="modalTitle" style="font-size: 2.2rem;">العنوان هنا</h1>
+            <div style="color: var(--text-muted); border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+                بقلم: مراسل وكالة سيدرا للأنباء | نُشر قبل ٥ دقائق
+            </div>
+            <div class="article-body" id="modalBody">
+                نص الخبر هنا...
+            </div>
+        </div>
+    </div>
+
+    <!-- السكربت لتشغيل الموقع -->
+    <script>
+        // إعداد التاريخ ليكون في عام 2026 بناءً على اليوم والشهر الحاليين
+        const today = new Date();
+        const year2026Date = new Date(2026, today.getMonth(), today.getDate());
+        
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').innerText = year2026Date.toLocaleDateString('ar-EG', dateOptions);
+
+        // بيانات الأخبار الوهمية (للغزل)
+        const articlesData = {
+            'hero': {
+                title: 'حدث تاريخي: سيدرا تبتسم، والعالم يعلن التوقف عن العمل إجلالاً لجمال اللحظة',
+                body: '<p>في تغطية حصرية لوكالة أنباء سيدرا لعام 2026، رصدت كاميراتنا اللحظة التي التوت فيها شفاه السيدة "سيدرا" لتشكل ابتسامة عذبة. وفور انتشار الخبر، أعلنت البورصات العالمية إغلاق أبوابها، حيث صرح الخبراء أن لا شيء يستحق الاهتمام اليوم سوى هذا الحدث.</p><br><p>وقد أفاد شهود عيان أن الشمس أشرقت مرتين هذا اليوم خجلاً من نور وجهها، بينما خرجت الجماهير في مسيرات سلمية تطالب بجعل هذا اليوم عطلة رسمية تُسمى "يوم الابتسامة العالمية".</p>'
+            },
+            'astronomy': {
+                title: 'علماء الفلك بوكالة ناسا يؤكدون: عيناها هما المجرة الثامنة المفقودة لعام 2026',
+                body: '<p>في مؤتمر صحفي عاجل، أعلن كبير علماء الفلك في وكالة الفضاء تأكيدهم القاطع باكتشاف مجرة جديدة بالغة التعقيد والجمال، وعندما سُئلوا عن الإحداثيات، أشاروا ببساطة إلى عيني "سيدرا".</p><br><p>وقال العالم: "لقد توقفنا عن إرسال التلسكوبات للفضاء، نحن الآن نراقب نظراتها فقط، ففيها من النجوم والأسرار ما يكفينا لقرون قادمة من البحث العلمي".</p>'
+            },
+            'economy': {
+                title: 'انهيار حاد في سوق الذهب العالمي بعد اكتشاف أن بريق ضحكتها أغلى وأثمن',
+                body: '<p>شهدت أسواق المال العالمية انهياراً غير مسبوق في أسعار المعادن النفيسة. وأكد المستثمرون أن الذهب فقد قيمته فور سماع العالم لضحكة "سيدرا" الرنانة.</p><br><p>وقد صرح رئيس البنك المركزي أن احتياطي الدول من الآن فصاعداً لن يُقاس بالذهب، بل بمقدار ما يحصلون عليه من رضا وابتسامات من السيدة سيدرا.</p>'
+            },
+            'weather': {
+                title: 'عاصفة من الرقة تضرب العاصمة، وتحذيرات للمواطنين من سرقة القلوب',
+                body: '<p>حذرت هيئة الأرصاد الجوية للمشاعر كافة المواطنين من الخروج الليلة، حيث تمر "سيدرا" في شوارع المدينة، مما يتسبب في عواصف من الرقة ورياح عاتية من الجاذبية.</p><br><p>وأشارت الهيئة إلى أن درجة حرارة القلوب سترتفع بشكل ملحوظ بمجرد رؤيتها، ويُنصح بارتداء نظارات واقية من سطوع بهائها.</p>'
+            },
+            'art': {
+                title: 'كبار الشعراء يعلنون اعتزالهم الكتابة لعدم قدرتهم على وصف تفاصيل وجهها',
+                body: '<p>في بيان مشترك ومؤثر، أعلن اتحاد الشعراء والكتاب إفلاسهم اللغوي التام ورمي أقلامهم. وجاء في البيان: "لقد استهلكنا كل قواميس اللغة العربية، واستخدمنا كل الاستعارات والتشبيهات، ولكن عند الوقوف أمام تفاصيل وجه سيدرا، نكتشف أننا مجرد هواة".</p>'
+            },
+            'general': {
+                title: 'تقرير حصري من غرفة الأخبار',
+                body: '<p>أكدت مصادرنا الخاصة جداً أن سيدرا لا تزال متربعة على عرش الجمال دون أي منافسة تُذكر. التقرير الكامل لا يزال قيد التحديث لأن الكلمات تعجز عن اللحاق بسرعة سحرها.</p><br><p><em>تابعونا لمزيد من التغطيات المستمرة لحالة العشق المباشر في عام 2026.</em></p>'
+            }
+        };
+
+        // وظائف تشغيل نافذة الخبر
+        const modal = document.getElementById('articleModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+
+        function openArticle(id) {
+            const data = articlesData[id];
+            if(data) {
+                modalTitle.innerText = data.title;
+                modalBody.innerHTML = data.body;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // منع تمرير الصفحة الخلفية
+            }
+        }
+
+        function closeArticle() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // إعادة التمرير
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeArticle();
+            }
+        }
+    </script>
+</body>
+</html>
+
+
